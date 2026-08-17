@@ -1,0 +1,12 @@
+- insert:
+    - id: mcp-knowz
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: knowz
+        transport: streamable-http
+        url: https://mcp.knowz.io/mcp
+        headers:
+          Authorization: !!js '`Bearer ${process.env.KNOWZ_API_KEY}`'
+        failOnStartupError: false
+    - id: dsh-knowz
+      name: dsh-knowz

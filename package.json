@@ -1,0 +1,55 @@
+{
+  "name": "dsh-knowz",
+  "version": "0.1.0",
+  "description": "Knowz vaults for DeepSeek Harness: hosted MCP plus slim vault skills",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "LICENSE",
+    "README.md",
+    "assets",
+    "MULTI-ACCOUNT.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "knowz-ai",
+    "Knowz AI",
+    "knowz",
+    "mcp",
+    "knowledge"
+  ],
+  "engines": {
+    "node": "^22.19 || >=24",
+    "dsh": ">=0.1.0-rc.6"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "market": {
+      "displayName": "Knowz",
+      "icon": "assets/logo.svg",
+      "categories": [
+        "productivity"
+      ]
+    }
+  },
+  "author": "Knowz AI <support@knowz.io>",
+  "license": "MIT",
+  "homepage": "https://knowz.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/knowz-io/deepseek-knowz-plugin"
+  },
+  "bugs": "https://github.com/knowz-io/deepseek-knowz-plugin/issues"
+}
