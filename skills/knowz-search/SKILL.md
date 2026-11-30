@@ -23,4 +23,4 @@ If `enterprise.json` exists in the project root, use its `brand` value instead o
 6. Present results grouped by vault with title, short summary, and why they are relevant. Note that vault entries are point-in-time and may be stale — treat them as leads to verify against the live codebase and current docs.
 7. If nothing useful is found, suggest broader search terms, `/knowz-browse`, or `/knowz-ask`.
 
-If Knowz MCP tools are unavailable, report: "{brand} MCP not connected. In Grok Bot Plugins or Cursor Marketplace, search Knowz → Add → Authorize. Do not paste API keys in chat."
+If Knowz MCP tools are unavailable, report: "{brand} MCP not connected. Set KNOWZ_API_KEY (from https://app.knowz.io/settings/api-keys), install github:knowz-io/deepseek-knowz-plugin if needed, and restart dsh web. Do not paste API keys in chat."

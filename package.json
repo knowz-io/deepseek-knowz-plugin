@@ -1,6 +1,6 @@
 {
   "name": "dsh-knowz",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Knowz vaults for DeepSeek Harness: hosted MCP plus slim vault skills",
   "type": "module",
   "main": "index.js",

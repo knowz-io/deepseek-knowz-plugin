@@ -30,7 +30,9 @@ For a second Knowz tenant (personal + business): two MCP rows with unique `serve
 
 ## Endpoint
 
-Use `https://mcp.knowz.io/mcp` unless the project root has `enterprise.json` with `mcp_endpoint`. `--dev` may use `https://mcp.dev.knowz.io/mcp`. `--endpoint <url>` overrides.
+Use `https://mcp.knowz.io/mcp` (Streamable HTTP, MCP `2024-11-05` through `2026-07-28`; never `/sse`) unless the project root has `enterprise.json` with `mcp_endpoint`. `--dev` may use `https://mcp.dev.knowz.io/mcp`. `--endpoint <url>` overrides.
+
+Knowz MCP also advertises SEP-2640 server-served playbooks (`io.modelcontextprotocol/skills`: `knowz-vault-research`, `knowz-vault-capture`, `knowz-vault-amend`) alongside this plugin; these bundled skills continue to own host-native setup/status, `knowz-vaults.md`, and `knowz-pending.md` / `/knowz-flush`. Do not duplicate a vault write across both surfaces in the same turn, and match the active server's tool prefix when using multiple MCP rows.
 
 ## Create or refresh vault routing
 

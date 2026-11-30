@@ -5,7 +5,7 @@ description: "Apply a targeted server-side edit to an existing Knowz vault item 
 
 # /knowz-amend — Targeted vault edit
 
-Patch an existing Knowz knowledge item with just the change the user describes. Prefer this over `/knowz-save` + "Replace existing" whenever the change is partial — `amend_knowledge` preserves untouched fields server-side and does not require the user to retype the whole entry.
+Patch an existing Knowz knowledge item with just the change the user describes. Prefer this over `/knowz-save` + "Replace existing" whenever the change is partial — `amend_knowledge_async` preserves untouched fields server-side and does not require the user to retype the whole entry.
 
 If `enterprise.json` exists in the project root, use its `brand` value instead of "Knowz" in user-facing text.
 
@@ -33,11 +33,17 @@ If the target item does not exist yet, use `/knowz-save` — amend cannot create
    ```
    Proceed only on explicit yes.
 5. Resolve one stable `Idempotency Key` from `amend`, the resolved target vault, `KnowledgeId`, normalized title, and a digest of the exact delta. It MUST NOT contain a timestamp, retry count, agent/session ID, or attempt number. Reuse it for every retry.
-6. **Call `mcp__knowz__amend_knowledge`** with:
+6. **Call `mcp__knowz__amend_knowledge_async`** with:
    - `id`: the resolved KnowledgeId
-   - the delta payload that expresses the user's change. Do NOT send the full prior content.
-7. **If the server reports the target is missing** (deleted concurrently, bad id): do NOT silently fall through to create a new item. Report the missing-target conflict and offer `/knowz-save` as the next step.
-8. **If MCP write fails** (server unreachable, auth expired), read `knowz-pending.md` first and append a canonical block only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
+   - `instruction`: the concise natural-language delta that expresses the user's change (do NOT send the full prior content)
+   - `amendRequestId`: a client-generated deterministic GUID so retries deduplicate safely on `(tenant, amendRequestId)`
+   *(Only if `amend_knowledge_async` is unavailable on an older self-hosted server, fall back to deprecated `mcp__knowz__amend_knowledge`.)*
+7. **Poll `mcp__knowz__get_amend_request_status`** with `amendRequestId` (and optional `knowledgeId`) until a terminal state (the server does not offer `io.modelcontextprotocol/tasks`):
+   - `completed` → proceed to Step 10.
+   - `staleBase` → the item changed concurrently; re-read via `mcp__knowz__get_knowledge_item(id)`, verify whether the delta still applies, and confirm with the user before submitting a fresh `amendRequestId`.
+   - `failed` / `cancelled` → report `lastError`; do NOT silently create a new item.
+8. **If the server reports the target is missing** (deleted concurrently, bad id): do NOT silently fall through to create a new item. Report the missing-target conflict and offer `/knowz-save` as the next step.
+9. **If MCP write fails transiently** (server unreachable, auth expired), read `knowz-pending.md` first and append a canonical block only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
 
    ```markdown
    ---
@@ -57,7 +63,7 @@ If the target item does not exist yet, use `/knowz-save` — amend cannot create
    ```
 
    Report: "Queued to knowz-pending.md — run /knowz-flush when MCP is available."
-9. **Report success:**
+10. **Report success:**
    ```
    Knowledge amended!
      Title:  {title}
@@ -65,4 +71,4 @@ If the target item does not exist yet, use `/knowz-save` — amend cannot create
      Change: {short summary of what was patched}
    ```
 
-If Knowz MCP tools are unavailable, report: "{brand} MCP not connected. In Grok Bot Plugins or Cursor Marketplace, search Knowz → Add → Authorize. Do not paste API keys in chat."
+If Knowz MCP tools are unavailable, report: "{brand} MCP not connected. Set KNOWZ_API_KEY (from https://app.knowz.io/settings/api-keys), install github:knowz-io/deepseek-knowz-plugin if needed, and restart dsh web. Do not paste API keys in chat."

@@ -1,6 +1,6 @@
 ---
 name: knowz-auto
-description: "Lightweight Knowz intent routing for Grok Bot and Cursor. Use when the user's message looks like a knowledge lookup, a save-worthy durable insight, or a targeted edit to an existing vault item."
+description: "Lightweight Knowz intent routing for DeepSeek Harness. Use when the user's message looks like a knowledge lookup, a save-worthy durable insight, or a targeted edit to an existing vault item."
 ---
 
 # Knowz Auto — Lightweight routing
@@ -26,8 +26,8 @@ Treat this as a lightweight helper skill. The agent may surface it when a messag
    - if exactly one clear match → proceed. If multiple plausible matches → present the top 3 with titles/snippets and ask the user which one. If zero matches → say so and offer `/knowz-save` instead.
    - confirm the change with the user: show the target item title and the proposed delta; never auto-amend
    - before the mutation, derive a stable `Idempotency Key` from `amend`, the resolved vault, `KnowledgeId`, normalized title, and an exact-delta digest; exclude timestamps, retries, agent/session IDs, and attempt numbers
-   - if the user agrees, call `mcp__knowz__amend_knowledge` with the resolved `id` and the delta payload. Send only the change, not a synthesized full body.
+   - if the user agrees, call `mcp__knowz__amend_knowledge_async` with `id` (resolved item ID), `instruction` (the delta only — never a synthesized full body), and a deterministic GUID `amendRequestId`, then poll `mcp__knowz__get_amend_request_status` until `completed` (fall back to deprecated `mcp__knowz__amend_knowledge` only on older self-hosted servers; on `staleBase`/`failed`/`cancelled`, report the reason and never create).
    - if the MCP call fails transiently, read `knowz-pending.md` and queue the amend once using the canonical fields `Operation`, `Idempotency Key`, `Queue Status`, `KnowledgeId`, `Target Vault`, `Source`, and `Payload`; an identical key/content is already queued, while a key collision fails closed
-7. Never auto-save, never auto-amend, never store workflow handoffs, never block the main task, do not spawn helper reader/writer agents for this path, and do nothing if Knowz tools are unavailable.
+7. Never auto-save, never auto-amend, never store workflow handoffs, never block the main task, never duplicate a vault query/write across both this plugin and SEP-2640 server-served `knowz-vault-*` MCP playbooks in the same turn, do not spawn helper reader/writer agents for this path, and do nothing if Knowz tools are unavailable.
 
 Workflow continuity belongs to KnowzCode (`/knowzcode:regroup` and `/knowzcode:continue`). Knowz should only receive durable learnings extracted from the work, such as decisions, patterns, workarounds, conventions, and architecture findings.

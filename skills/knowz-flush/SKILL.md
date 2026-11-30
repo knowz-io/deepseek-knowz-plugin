@@ -9,7 +9,7 @@ Drain the canonical project-root `knowz-pending.md` queue into Knowz vaults. Eac
 
 If `enterprise.json` exists in the project root, use its `brand` value instead of "Knowz" in user-facing text.
 
-If Knowz MCP tools are unavailable, stop after reporting the queue count and: "{brand} MCP not connected. In Grok Bot Plugins or Cursor Marketplace, search Knowz → Add → Authorize. Do not paste API keys in chat."
+If Knowz MCP tools are unavailable, stop after reporting the queue count and: "{brand} MCP not connected. Set KNOWZ_API_KEY (from https://app.knowz.io/settings/api-keys), install github:knowz-io/deepseek-knowz-plugin if needed, and restart dsh web. Do not paste API keys in chat."
 
 ## Instructions
 
@@ -33,7 +33,7 @@ If Knowz MCP tools are unavailable, stop after reporting the queue count and: "{
 6. Verify the MCP tools required by the queued operations before processing them. Create replay also requires a Knowz search capability; amend/update replay requires `get_knowledge_item` plus the matching mutation tool. If a required tool is unavailable, leave that operation queued rather than weakening replay safety.
 7. Preflight every retry group before mutation:
    - **create:** search the resolved vault by the exact title and compare content/semantic identity. One materially identical item means the operation already succeeded; count it as idempotently reconciled. No match permits create. A similar-title item with conflicting content or multiple plausible matches is ambiguous and remains queued.
-   - **amend:** fetch `KnowledgeId`. If missing, leave queued as `MISSING_AMEND_TARGET`; never create. If the requested delta is already reflected exactly, count it as reconciled. If applicability is ambiguous, leave queued for review; otherwise call amend once.
+   - **amend:** fetch `KnowledgeId`. If missing, leave queued as `MISSING_AMEND_TARGET`; never create. If the requested delta is already reflected exactly, count it as reconciled. If applicability is ambiguous, leave queued for review; otherwise prefer `mcp__knowz__amend_knowledge_async` (with a deterministic GUID `amendRequestId`) and poll `mcp__knowz__get_amend_request_status` until `completed` before removing the block (fall back to deprecated `mcp__knowz__amend_knowledge` only if the async tool is unavailable; leave `staleBase`, `failed`, or `cancelled` blocks queued and report `lastError`).
    - **update:** fetch `KnowledgeId`. If missing, leave queued as `MISSING_UPDATE_TARGET`; do not silently create during replay. If the full replacement is already reflected, count it as reconciled; otherwise call update once.
 8. After a confirmed success or idempotent reconciliation, remove every byte-equivalent block in that retry group from both queue files. If mutation succeeds but queue cleanup cannot be confirmed, stop and report the exact key so the next run performs the preflight again.
 9. Report newly created/amended/updated counts, idempotently reconciled counts, migrated legacy count, superseded/quarantined count, and every remaining key grouped by collision, malformed block, ambiguous target, missing target, unavailable tool, or MCP failure.

@@ -41,7 +41,7 @@ If `enterprise.json` exists in the project root, use its `brand` value instead o
 9. Resolve one stable `Idempotency Key` before the mutation. Derive it from the chosen operation, resolved target vault, matched `KnowledgeId` or semantic identity when present, normalized title, and a digest of the exact payload. It MUST NOT contain a timestamp, retry count, agent/session ID, or attempt number. Reuse the same key if the response is lost or the operation is retried.
 10. Execute the chosen path:
    - **Create (default, no dedupe match, or "Create anyway"):** call `mcp__knowz__create_knowledge` with `knowledgeType: "Note"`, the chosen `vaultId`, and tags.
-   - **Amend:** call `mcp__knowz__amend_knowledge` with `id` = the matched item's ID and the delta payload. Send only the change, not a synthesized full body.
+   - **Amend:** call `mcp__knowz__amend_knowledge_async` with `id` = the matched item's ID, `instruction` = delta only (never a synthesized full body), and a deterministic GUID `amendRequestId`, then poll `mcp__knowz__get_amend_request_status` until `completed` (fall back to deprecated `mcp__knowz__amend_knowledge` only on older self-hosted servers; on missing target, `staleBase`, `failed`, or `cancelled`, report the conflict/`lastError` and never create).
    - **Replace:** call `mcp__knowz__update_knowledge` with `id` = the matched item's ID and the complete new payload.
    - **Skip:** report that nothing was saved and stop.
 11. If MCP write fails, read `knowz-pending.md` first, then append a capture block using the canonical format only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
@@ -65,4 +65,4 @@ If `enterprise.json` exists in the project root, use its `brand` value instead o
 
     Report the queued key and that `/knowz-flush` can replay it. Never downgrade a failed amend/update to create.
 
-If Knowz MCP tools are unavailable, queue as above when the user still wants the capture, and report: "{brand} MCP not connected. In Grok Bot Plugins or Cursor Marketplace, search Knowz → Add → Authorize. Do not paste API keys in chat."
+If Knowz MCP tools are unavailable, queue as above when the user still wants the capture, and report: "{brand} MCP not connected. Set KNOWZ_API_KEY (from https://app.knowz.io/settings/api-keys), install github:knowz-io/deepseek-knowz-plugin if needed, and restart dsh web. Do not paste API keys in chat."

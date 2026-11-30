@@ -20,7 +20,7 @@ Inspect Knowz MCP health and project routing. Auth for this plugin is `KNOWZ_API
 6. Read `knowz-vaults.md` if present and validate listed vault IDs against the server response.
 7. Count pending items in `knowz-pending.md` if it exists.
 8. Report:
-   - MCP connection status
+   - MCP connection status and protocol compatibility notes (Streamable HTTP `/mcp`, MCP `2024-11-05` through `2026-07-28`; `2026-07-28` caches `tools/list` for up to 5 minutes with scope `private`; JSON-RPC `-32022` means unsupported protocol version, `-32020`/HTTP `400` means a proxy stripped `Mcp-Method`/`Mcp-Name`, `-32601` on `initialize`/`ping` means a `2026-07-28` client sent a removed method, HTTP `405` on `GET /mcp` is expected; SEP-2640 `io.modelcontextprotocol/skills` server playbooks coexist with these bundled skills)
    - server vault count and names
    - vault routing file health
    - pending capture count

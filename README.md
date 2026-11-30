@@ -32,7 +32,9 @@ Personal + business tenants: two MCP rows with unique `serverName` values and tw
 
 ## MCP
 
-Official client: `@deepseek-ai/dsh-mcp-client`. Hosted endpoint: `https://mcp.knowz.io/mcp` (HTTP JSON-RPC / streamable HTTP).
+Official client: `@deepseek-ai/dsh-mcp-client`. Hosted endpoint: `https://mcp.knowz.io/mcp` (Streamable HTTP, MCP `2024-11-05` through `2026-07-28`).
+
+The server also advertises SEP-2640 server-served playbooks (`io.modelcontextprotocol/skills`: `knowz-vault-research`, `knowz-vault-capture`, `knowz-vault-amend`) and uses `amend_knowledge_async` + `get_amend_request_status` polling for targeted edits.
 
 No secrets, `CLIENT_ID`, literal bearer token, or `x-api-key` in this package.
 
