@@ -87,7 +87,7 @@ Fix: give each row a unique `serverName` and a different env ref. Same URL is fi
 | Set `X-Project-Path` | In-tenant routing (which project inside one tenant). It does **not** switch tenants. |
 | Per-tenant resource URLs | Not required. Same `https://mcp.knowz.io/mcp` is fine. |
 | Paste an API key in chat | Do not do this. |
-| Run `/knowz register` on an existing account | That creates a **new** account. |
+| Create a second account at app.knowz.io/register when you already have one | That is a **new** account, not a login. |
 
 ## Auth rules for this plugin
 
@@ -95,7 +95,7 @@ Fix: give each row a unique `serverName` and a different env ref. Same URL is fi
 - Set `KNOWZ_API_KEY` (or the per-tenant env refs above) in the environment or `$DSH_HOME/.credentials.yaml`.
 - Hosted MCP: `https://mcp.knowz.io/mcp` HTTP JSON-RPC via official `@deepseek-ai/dsh-mcp-client`.
 - Do **not** paste Knowz API keys into chat or ordinary files.
-- Do **not** run `/knowz register` when you already have a Knowz account — that creates a **new** account.
+- New accounts are created at https://app.knowz.io/register. If you already have an account, do not create another.
 - OAuth is not in this first slice.
 
 ## Check

@@ -22,7 +22,7 @@ Otherwise tell the user to connect the plugin — do not paste API keys in chat.
 3. Install if needed: `dsh plugin --profile web add github:knowz-io/deepseek-knowz-plugin`. Local first-slice from the source monorepo: `dsh plugin --profile web add ./hosts/deepseek/plugins/knowz`. Official discovery is the GitHub topic `dsh-plugin`. There is no DeepSeek store.
 4. Restart `dsh web`.
 
-Do **not** run `/knowz register` when the user already has a Knowz account — that path creates a **new** account. `/knowz register` is not login.
+New accounts are created at https://app.knowz.io/register. A user who already has an account does not create another; they create an API key for it as described above.
 
 Do not paste API keys in chat. The shipped MCP row interpolates `process.env.KNOWZ_API_KEY` into `Authorization: Bearer`. Export + restart is the path that attaches the header.
 
@@ -41,6 +41,7 @@ Generate `knowz-vaults.md` at the project root if it does not already exist. Thi
 1. Call `mcp__knowz__list_vaults` to discover available vaults.
 2. For each vault, write a section:
    - **ID** — the vault id from the server
+   - **Connection** — `knowz`, this plugin's MCP server. If the file already records another connection for a vault (for example `cli:<profile>`), keep it
    - **Description** — what the vault stores
    - **When to query** — situations that should fan out to this vault
    - **When to save** — situations that should write to this vault
@@ -57,4 +58,4 @@ If `knowz-vaults.md` already exists, offer to refresh it: re-read `mcp__knowz__l
 2. `mcp__knowz__search_knowledge` against the default vault returns a result (or an empty-but-successful response).
 3. Confirm the resolved brand from `enterprise.json#/brand` (default `Knowz`).
 
-Report the brand, vault count, and that `KNOWZ_API_KEY` (export + restart) — not an API key in chat and not `/knowz register` — is how this plugin authenticates.
+Report the brand, vault count, and that `KNOWZ_API_KEY` (export + restart) — not an API key in chat — is how this plugin authenticates.
