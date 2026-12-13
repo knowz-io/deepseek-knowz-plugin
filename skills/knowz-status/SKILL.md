@@ -5,7 +5,7 @@ description: "Check Knowz MCP health, KNOWZ_API_KEY auth, vault routing, and pen
 
 # /knowz-status — Check status
 
-Inspect Knowz MCP health and project routing. Auth for this plugin is `KNOWZ_API_KEY` (a `ukz_` key from https://app.knowz.io/settings/api-keys), not an API key in chat and not `/knowz register`.
+Inspect Knowz MCP health and project routing. Auth for this plugin is `KNOWZ_API_KEY` (a `ukz_` key from https://app.knowz.io/settings/api-keys), not an API key in chat.
 
 ## Instructions
 
@@ -15,7 +15,7 @@ Inspect Knowz MCP health and project routing. Auth for this plugin is `KNOWZ_API
    - `enterprise.json`
    - `knowz-vaults.md`
    - `knowz-pending.md`
-4. If tools are missing, tell the user to set `KNOWZ_API_KEY` (create a `ukz_` key at https://app.knowz.io/settings/api-keys), install with `dsh plugin --profile web add github:knowz-io/deepseek-knowz-plugin` if needed, and restart `dsh web`. Do not paste API keys. Do not run `/knowz register` as login.
+4. If tools are missing, tell the user to set `KNOWZ_API_KEY` (create a `ukz_` key at https://app.knowz.io/settings/api-keys), install with `dsh plugin --profile web add github:knowz-io/deepseek-knowz-plugin` if needed, and restart `dsh web`. Do not paste API keys.
 5. If tools work but vaults look like the wrong tenant: both rows are using the same key, not a missing second URL. Use two MCP rows with unique `serverName` values and two env refs.
 6. Read `knowz-vaults.md` if present and validate listed vault IDs against the server response.
 7. Count pending items in `knowz-pending.md` if it exists.

@@ -43,7 +43,7 @@ If the target item does not exist yet, use `/knowz-save` — amend cannot create
    - `staleBase` → the item changed concurrently; re-read via `mcp__knowz__get_knowledge_item(id)`, verify whether the delta still applies, and confirm with the user before submitting a fresh `amendRequestId`.
    - `failed` / `cancelled` → report `lastError`; do NOT silently create a new item.
 8. **If the server reports the target is missing** (deleted concurrently, bad id): do NOT silently fall through to create a new item. Report the missing-target conflict and offer `/knowz-save` as the next step.
-9. **If MCP write fails transiently** (server unreachable, auth expired), read `knowz-pending.md` first and append a canonical block only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
+9. **If MCP write fails transiently** (server unreachable, auth expired): A write that timed out or lost its answer may still have been applied, so look before sending it again: search the vault for the title after a create, or read the item after an amend or update. If the change is still not there, read `knowz-pending.md` first and append a canonical block only when the same key/content is absent. The same key with different mutation content is a collision and MUST fail closed. Wrap the block in `---` delimiters — the flush parser splits on them.
 
    ```markdown
    ---

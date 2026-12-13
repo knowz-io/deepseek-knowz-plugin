@@ -18,7 +18,7 @@ Then create a `ukz_` key at [https://app.knowz.io/settings/api-keys](https://app
 export KNOWZ_API_KEY=ukz_…
 ```
 
-Do not paste API keys in chat. Do not run `/knowz register` on an existing Knowz account — that creates a **new** account. `/knowz register` is not the existing-user login path.
+Do not paste API keys in chat. New accounts are created at https://app.knowz.io/register. With an existing account, create an API key for it instead of a second account.
 
 Package id: `dsh-knowz`.
 
