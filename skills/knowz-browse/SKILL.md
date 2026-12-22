@@ -5,6 +5,8 @@ description: "Browse Knowz vault contents, topics, and recent items. Use when th
 
 # /knowz-browse — Browse vaults
 
+For authorized research, honor explicit scope, trusted project routing, agent consent, privacy, encryption and offline settings. Never switch identities or bypass a private miss or denial. Use concise, non-sensitive terms only. Never send credentials, code or private prompts. Without a binding, use `search_knowledge` directly without `vaultId` on the authorized connection. A missing binding is not a connection failure. Keep shared tenants off. For one vault pass `vaultId` and `includeChildVaults: false`. Parallelize independent approved routes, then focus on source vaults. Verify important claims against current code and docs. Report material sources, scope and gaps. Distinguish zero hits from expired authentication, denied access, connectivity errors or a missing local index. Research never grants write access. Skip account-wide topics and vault listings when restricted to one vault.
+
 Browse Knowz vault contents and topic structure.
 
 ## Instructions
@@ -13,7 +15,7 @@ Browse Knowz vault contents and topic structure.
 1. Read `knowz-vaults.md` from the project root if it exists.
 2. Parse any vault name or scope hint from the user's request.
 3. For each target vault:
-   - call `mcp__knowz__list_topics`
+   - only for authorized account-wide topics call `mcp__knowz__list_topics`
    - call `mcp__knowz__list_vault_contents` with `limit: 20`
 4. Present a compact overview with vault names, topic summaries, and recent items.
    - If a vault returns 0 topics, label it `(empty)` and skip its topic list.

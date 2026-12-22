@@ -5,6 +5,8 @@ description: "Search Knowz vaults semantically. Use when the user wants prior ar
 
 # /knowz-search — Semantic search
 
+For authorized research, honor explicit scope, trusted project routing, agent consent, privacy, encryption and offline settings. Never switch identities or bypass a private miss or denial. Use concise, non-sensitive terms only. Never send credentials, code or private prompts. Without a binding, use `search_knowledge` directly without `vaultId` on the authorized connection. A missing binding is not a connection failure. Keep shared tenants off. For one vault pass `vaultId` and `includeChildVaults: false`. Parallelize independent approved routes, then focus on source vaults. Verify important claims against current code and docs. Report material sources, scope and gaps. Distinguish zero hits from expired authentication, denied access, connectivity errors or a missing local index. Research never grants write access.
+
 Search across Knowz vaults and present the most relevant matches.
 
 If `enterprise.json` exists in the project root, use its `brand` value instead of "Knowz" in user-facing text.
@@ -14,7 +16,7 @@ If `enterprise.json` exists in the project root, use its `brand` value instead o
 1. Read `knowz-vaults.md` from the project root if it exists.
 2. Parse the search query.
 3. Route to the best vaults using `When to query` rules.
-   - If no routing rules match, search all configured vaults or the default vault.
+   - With configured routes, use only an approved default on no match or clarify scope.
 4. Search directly from the current agent. When multiple vaults are targeted, issue those `mcp__knowz__search_knowledge` calls in parallel when possible.
    - `query`: the search query
    - `vaultId`: the vault ID when known
