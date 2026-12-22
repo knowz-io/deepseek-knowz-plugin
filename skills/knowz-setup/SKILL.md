@@ -5,6 +5,8 @@ description: "Connect Knowz MCP and create vault routing files. Use after instal
 
 # /knowz-setup — Connect and map vaults
 
+For authorized research, honor explicit scope, trusted project routing, agent consent, privacy, encryption and offline settings. Never switch identities or bypass a private miss or denial. Use concise, non-sensitive terms only. Never send credentials, code or private prompts. Without a binding, use `search_knowledge` directly without `vaultId` on the authorized connection. A missing binding is not a connection failure. Keep shared tenants off. For one vault pass `vaultId` and `includeChildVaults: false`. Parallelize independent approved routes, then focus on source vaults. Verify important claims against current code and docs. Report material sources, scope and gaps. Distinguish zero hits from expired authentication, denied access, connectivity errors or a missing local index. Research never grants write access.
+
 Configure hosted Knowz MCP for DeepSeek Harness, then write project vault routing.
 
 Auth is `KNOWZ_API_KEY` (a `ukz_` key from https://app.knowz.io/settings/api-keys). There is no DeepSeek store and no Authorize card on this host.

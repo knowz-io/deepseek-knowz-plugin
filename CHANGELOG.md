@@ -1,5 +1,10 @@
 # Changelog
 
+## Knowz 0.4.0 (candidate)
+
+Use authorized discovery without project setup. Keep explicit vault, identity, offline and consent limits. Search permission does not grant write access.
+
+
 ## Unreleased
 
 ## 0.3.0 — 2026-12-12

@@ -5,6 +5,8 @@ description: "Lightweight Knowz intent routing for DeepSeek Harness. Use when th
 
 # Knowz Auto — Lightweight routing
 
+For authorized research, honor explicit scope, trusted project routing, agent consent, privacy, encryption and offline settings. Never switch identities or bypass a private miss or denial. Use concise, non-sensitive terms only. Never send credentials, code or private prompts. Without a binding, use `search_knowledge` directly without `vaultId` on the authorized connection. A missing binding is not a connection failure. Keep shared tenants off. For one vault pass `vaultId` and `includeChildVaults: false`. Parallelize independent approved routes, then focus on source vaults. Verify important claims against current code and docs. Report material sources, scope and gaps. Distinguish zero hits from expired authentication, denied access, connectivity errors or a missing local index. Research never grants write access. For an authorized research question without a binding use knowz-search once. Never infer research consent from routine coding activity.
+
 Treat this as a lightweight helper skill. The agent may surface it when a message looks like Knowz query, save, or amend intent, but do not assume guaranteed background auto-execution.
 
 ## Instructions

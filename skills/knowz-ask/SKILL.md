@@ -5,6 +5,8 @@ description: "Ask AI-powered questions against Knowz vaults. Use when the user a
 
 # /knowz-ask — Vault Q&A
 
+For authorized research, honor explicit scope, trusted project routing, agent consent, privacy, encryption and offline settings. Never switch identities or bypass a private miss or denial. Use concise, non-sensitive terms only. Never send credentials, code or private prompts. Without a binding, use `search_knowledge` directly without `vaultId` on the authorized connection. A missing binding is not a connection failure. Keep shared tenants off. For one vault pass `vaultId` and `includeChildVaults: false`. Parallelize independent approved routes, then focus on source vaults. Verify important claims against current code and docs. Report material sources, scope and gaps. Distinguish zero hits from expired authentication, denied access, connectivity errors or a missing local index. Research never grants write access. Start research with search and synthesize locally. Use cloud Q&A only for a separately authorized question in the same scope.
+
 Answer the user's question using Knowz vaults.
 
 If `enterprise.json` exists in the project root, use its `brand` value instead of "Knowz" in user-facing text.
@@ -12,7 +14,7 @@ If `enterprise.json` exists in the project root, use its `brand` value instead o
 ## Instructions
 
 1. Read `knowz-vaults.md` from the project root if it exists.
-   - If it does not exist, continue without vault routing and suggest `/knowz-setup` after the answer.
+   - If unbound, follow the authorized research guidance above.
 2. Parse the user's question.
 3. Route to the best vaults using each vault's `When to query` rules.
    - One match → query that vault.
